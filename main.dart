@@ -8,12 +8,12 @@ class Calculadora extends StatefulWidget {
 }
 
 class _CalculadoraState extends State<Calculadora> {
-  // Controles para ler os dados das caixas de texto
+  
   TextEditingController controller1 = TextEditingController();
   TextEditingController controller2 = TextEditingController();
   String resultado = "Resultado: ";
 
-  // Função genérica para calcular
+  
   void calcular(String operacao) {
     double n1 = double.tryParse(controller1.text) ?? 0;
     double n2 = double.tryParse(controller2.text) ?? 0;
@@ -24,7 +24,7 @@ class _CalculadoraState extends State<Calculadora> {
       else if (operacao == '-') res = n1 - n2;
       else if (operacao == '*') res = n1 * n2;
       else if (operacao == '/') {
-        res = n2 != 0 ? n1 / n2 : 0; // Evita divisão por zero
+        res = n2 != 0 ? n1 / n2 : 0; 
       }
       resultado = "Resultado: $res";
     });
@@ -41,20 +41,20 @@ class _CalculadoraState extends State<Calculadora> {
         padding: EdgeInsets.all(20),
         child: Column(
           children: [
-            // Primeira caixa de edição
+            
             TextField(
               controller: controller1,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(labelText: "Número 1"),
             ),
-            // Segunda caixa de edição
+            
             TextField(
               controller: controller2,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(labelText: "Número 2"),
             ),
             SizedBox(height: 20),
-            // Linha com os botões
+            
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
